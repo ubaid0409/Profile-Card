@@ -1,38 +1,167 @@
-.App {
-  text-align: center;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+html, body {
+  height: 100%;
+  font-family: Arial, sans-serif;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+.app {
   min-height: 100vh;
+  padding-bottom: 40px;
+  transition: background 0.3s, color 0.3s;
+}
+
+.app.light {
+  background: #e9edff;
+  color: #1e1e1e;
+}
+
+.app.dark {
+  background: #0f0f0f;
+  color: #e5e7eb;
+}
+.heading{
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  padding-top: 20px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 40px;
+  backdrop-filter: blur(6px);
+}
+
+
+.theme-btn {
+  padding: 10px 22px;
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.25s ease-in-out;
+  font-size: 15px;
+}
+
+.theme-btn:hover {
+  background: linear-gradient(135deg, #4338ca, #4f46e5);
+  transform: translateY(-2px);
+}
+
+.app.dark .theme-btn {
+  background: #374151;   
+  color: #e5e7eb;
+}
+
+.app.dark .theme-btn:hover {
+  background: #4b5563;
+}
+
+.search-bar {
+  padding: 12px;
+  width: 260px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  transition: 0.2s;
+}
+
+.search-bar:focus {
+  border-color: #4f46e5;
+  outline: none;
+  box-shadow: 0 0 5px rgba(79, 70, 229, 0.4);
+}
+
+.cards-container {
+  display: flex;
+  gap: 25px;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 30px;
+}
+
+.card {
+  background: white;
+  padding: 22px;
+  width: 220px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+}
+
+.app.dark .card {
+  background: #1f2937;
+  color: #e5e7eb;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+.card img {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  margin-bottom: 12px;
+  border: 3px solid #6366f1;
+}
+
+.app.dark .card img {
+  border-color: #9ca3af;
+}
+
+.follow-btn {
+  margin-top: 12px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  border: 2px solid transparent;
+  transition: 0.25s;
+}
+
+.follow {
+  background: #4f46e5;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.follow:hover {
+  background: #4338ca;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.unfollow {
+  background: white;
+  color: #4f46e5;
+  border-color: #4f46e5;
+}
+
+.unfollow:hover {
+  background: #eef2ff;
+}
+
+.app.dark .follow {
+  background: #1e3a8a;
+}
+
+.app.dark .follow:hover {
+  background: #1d4ed8;
+}
+
+.app.dark .unfollow {
+  background: #1e3a8a;
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.app.dark .unfollow:hover {
+  background: rgba(255,255,255,0.1);
 }
